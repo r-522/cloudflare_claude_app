@@ -1,0 +1,669 @@
+/* ---------------------------------------------------------------------------
+   Claude チャット — 文具・帳票調のスタイル
+   配色: 生成りの台紙 + 白い紙面 + 墨文字。差し色は朱(操作)・藍(利用者)・松葉(完了)。
+   書体: 本文は OS 搭載のゴシック(游ゴシック系)、見出しは明朝で書籍の趣に。
+--------------------------------------------------------------------------- */
+
+:root {
+  --paper: #f2efe6;        /* 台紙(生成り) */
+  --surface: #fbfaf4;      /* 紙面 */
+  --surface-dim: #f4f1e6;  /* 薄い紙面(思考・プレビュー) */
+  --ink: #2b2722;          /* 墨 */
+  --ink-weak: #6f6a5e;     /* 薄墨 */
+  --line: #d8d2c2;         /* 罫線 */
+  --line-strong: #9a937f;  /* 濃罫線 */
+  --accent: #a03d25;       /* 朱 */
+  --accent-deep: #7f2f1c;
+  --indigo: #3a5670;       /* 藍 */
+  --pine: #41684d;         /* 松葉 */
+}
+
+* {
+  box-sizing: border-box;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+html {
+  height: 100%;
+}
+
+body {
+  margin: 0;
+  min-height: 100%;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: "Yu Gothic UI", "Yu Gothic", "YuGothic", "Hiragino Kaku Gothic ProN",
+    "Hiragino Sans", "Noto Sans JP", "Meiryo", sans-serif;
+  font-size: 15px;
+  line-height: 1.8;
+}
+
+.app-title,
+.login-title,
+.section-title {
+  font-family: "Yu Mincho", "YuMincho", "Hiragino Mincho ProN", "Noto Serif JP",
+    "MS PMincho", serif;
+  font-weight: 600;
+}
+
+::selection {
+  background: #e8d2c4;
+}
+
+/* ---- ヘッダー / ナビ ------------------------------------------------------ */
+
+.app-header {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  background: var(--surface);
+  border-bottom: 1px solid var(--line-strong);
+}
+
+.header-inner {
+  max-width: 920px;
+  margin: 0 auto;
+  padding: 0 20px;
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+}
+
+.app-title {
+  font-size: 17px;
+  letter-spacing: 0.3em;
+  padding: 13px 0;
+}
+
+.app-nav {
+  margin-left: auto;
+  display: flex;
+}
+
+.nav-tab {
+  appearance: none;
+  background: none;
+  border: none;
+  border-bottom: 2px solid transparent;
+  margin-left: 26px;
+  padding: 14px 2px 12px;
+  font: inherit;
+  font-size: 14px;
+  letter-spacing: 0.14em;
+  color: var(--ink-weak);
+  cursor: pointer;
+}
+
+.nav-tab:hover {
+  color: var(--ink);
+}
+
+.nav-tab.active {
+  color: var(--ink);
+  border-bottom-color: var(--accent);
+}
+
+/* ---- レイアウト ------------------------------------------------------------ */
+
+.app-main {
+  max-width: 920px;
+  margin: 0 auto;
+  padding: 26px 20px 72px;
+}
+
+.section-title {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 36px 0 14px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid var(--line-strong);
+  font-size: 17px;
+  letter-spacing: 0.14em;
+}
+
+.section-title:first-child {
+  margin-top: 2px;
+}
+
+.section-note {
+  margin: 0 0 16px;
+  font-size: 13px;
+  color: var(--ink-weak);
+}
+
+.list-empty {
+  margin: 0;
+  padding: 18px 16px;
+  font-size: 13.5px;
+  color: var(--ink-weak);
+}
+
+.form-error {
+  margin: 8px 0;
+  font-size: 13px;
+  color: var(--accent);
+}
+
+/* ---- 入力・ボタン ----------------------------------------------------------- */
+
+input[type="text"],
+input[type="password"],
+input[type="datetime-local"],
+select,
+textarea {
+  font: inherit;
+  color: var(--ink);
+  background: var(--surface);
+  border: 1px solid var(--line-strong);
+  border-radius: 2px;
+  padding: 6px 10px;
+}
+
+textarea {
+  resize: vertical;
+  line-height: 1.7;
+}
+
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible,
+.btn:focus-visible,
+.nav-tab:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 1px;
+}
+
+input[type="checkbox"] {
+  accent-color: var(--accent);
+  width: 15px;
+  height: 15px;
+}
+
+.btn {
+  appearance: none;
+  font: inherit;
+  font-size: 13.5px;
+  letter-spacing: 0.08em;
+  color: var(--ink);
+  background: var(--surface);
+  border: 1px solid var(--line-strong);
+  border-radius: 2px;
+  padding: 7px 16px;
+  cursor: pointer;
+}
+
+.btn:hover:not(:disabled) {
+  background: #efebdd;
+}
+
+.btn:active:not(:disabled) {
+  transform: translateY(1px);
+}
+
+.btn:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+
+.btn-primary {
+  background: var(--accent);
+  border-color: var(--accent-deep);
+  color: #fdfbf4;
+}
+
+.btn-primary:hover:not(:disabled) {
+  background: var(--accent-deep);
+}
+
+.btn-small {
+  padding: 3px 10px;
+  font-size: 12px;
+}
+
+.btn-block {
+  width: 100%;
+}
+
+/* ---- 生成設定(モデル・エフォート・シンキング) ------------------------------- */
+
+.gen-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 12px 22px;
+  padding: 12px 14px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+}
+
+.gen-controls-plain {
+  padding: 0;
+  background: none;
+  border: none;
+}
+
+.control {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.control > label {
+  font-size: 11.5px;
+  letter-spacing: 0.16em;
+  color: var(--ink-weak);
+}
+
+.control-right {
+  margin-left: auto;
+}
+
+.control-block {
+  width: 100%;
+}
+
+.control-block textarea {
+  width: 100%;
+}
+
+.check-wrap {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  min-height: 34px;
+}
+
+.control-note {
+  font-size: 11px;
+  letter-spacing: 0.1em;
+  color: var(--ink-weak);
+}
+
+/* ---- チャット --------------------------------------------------------------- */
+
+#view-chat {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  height: calc(100dvh - 128px);
+  min-height: 460px;
+}
+
+.knowledge-line {
+  margin: 0 2px;
+  font-size: 12.5px;
+  color: var(--ink-weak);
+}
+
+.knowledge-line span {
+  color: var(--ink);
+}
+
+.chat-log {
+  flex: 1;
+  min-height: 200px;
+  overflow-y: auto;
+  padding: 0 20px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+}
+
+.msg {
+  padding: 14px 2px 16px;
+  border-bottom: 1px solid var(--line);
+}
+
+.msg:last-child {
+  border-bottom: none;
+}
+
+.msg-role {
+  margin: 0 0 4px;
+  font-size: 11px;
+  letter-spacing: 0.28em;
+}
+
+.msg-user .msg-role {
+  color: var(--indigo);
+}
+
+.msg-assistant .msg-role {
+  color: var(--accent-deep);
+}
+
+.msg-body {
+  white-space: pre-wrap;
+  word-break: break-word;
+  line-height: 1.9;
+}
+
+.streaming .msg-body::after {
+  content: "▍";
+  color: var(--accent);
+  animation: blink 1.1s step-end infinite;
+}
+
+@keyframes blink {
+  50% {
+    opacity: 0;
+  }
+}
+
+/* 思考の要約(折りたたみ) */
+.msg-thinking {
+  margin: 4px 0 10px;
+  border-left: 3px solid var(--line-strong);
+  background: var(--surface-dim);
+  font-size: 13px;
+  color: var(--ink-weak);
+}
+
+.msg-thinking summary {
+  padding: 6px 12px;
+  cursor: pointer;
+  letter-spacing: 0.1em;
+  user-select: none;
+}
+
+.msg-thinking-body {
+  padding: 2px 14px 10px;
+  white-space: pre-wrap;
+  word-break: break-word;
+  max-height: 260px;
+  overflow-y: auto;
+}
+
+.msg-note {
+  margin: 8px 0 0;
+  font-size: 12px;
+  color: var(--accent);
+}
+
+.composer {
+  display: flex;
+  gap: 10px;
+  align-items: stretch;
+}
+
+.composer textarea {
+  flex: 1;
+  min-height: 78px;
+  padding: 10px 12px;
+}
+
+.composer-buttons {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  width: 104px;
+}
+
+.composer-buttons .btn {
+  width: 100%;
+}
+
+/* ---- タスク ----------------------------------------------------------------- */
+
+.task-form {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding: 16px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+}
+
+.knowledge-checks {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 20px;
+  padding: 2px 0;
+}
+
+.knowledge-check {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 13.5px;
+}
+
+.task-list {
+  background: var(--surface);
+  border: 1px solid var(--line);
+}
+
+.task-item {
+  padding: 13px 16px 14px;
+  border-bottom: 1px solid var(--line);
+}
+
+.task-item:last-child {
+  border-bottom: none;
+}
+
+.task-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 14px;
+  font-size: 13px;
+}
+
+/* 印章風のステータス表示 */
+.stamp {
+  display: inline-block;
+  border: 1px solid currentColor;
+  border-radius: 2px;
+  padding: 0 9px;
+  font-size: 11px;
+  letter-spacing: 0.22em;
+  text-indent: 0.22em;
+}
+
+.stamp-pending {
+  color: var(--ink-weak);
+}
+
+.stamp-running {
+  color: var(--indigo);
+}
+
+.stamp-done {
+  color: var(--pine);
+}
+
+.stamp-failed {
+  color: var(--accent);
+}
+
+.task-when {
+  letter-spacing: 0.04em;
+}
+
+.task-opts {
+  font-size: 12px;
+  color: var(--ink-weak);
+}
+
+.task-actions {
+  margin-left: auto;
+  display: flex;
+  gap: 8px;
+}
+
+.task-meta-line {
+  margin: 6px 0 0;
+  font-size: 12.5px;
+  color: var(--ink-weak);
+}
+
+.task-prompt {
+  margin: 6px 0 0;
+  font-size: 13.5px;
+  white-space: pre-wrap;
+  word-break: break-word;
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.task-error-line {
+  margin: 6px 0 0;
+  font-size: 12.5px;
+  color: var(--accent);
+}
+
+.task-result {
+  margin-top: 10px;
+  padding: 12px 14px;
+  background: var(--surface-dim);
+  border: 1px solid var(--line);
+}
+
+.task-result-body {
+  font-size: 13.5px;
+  white-space: pre-wrap;
+  word-break: break-word;
+  max-height: 420px;
+  overflow-y: auto;
+}
+
+/* ---- ナレッジ --------------------------------------------------------------- */
+
+.knowledge-list {
+  background: var(--surface);
+  border: 1px solid var(--line);
+}
+
+.knowledge-item {
+  padding: 12px 16px;
+  border-bottom: 1px solid var(--line);
+}
+
+.knowledge-item:last-child {
+  border-bottom: none;
+}
+
+.k-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 14px;
+}
+
+.k-select {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  cursor: pointer;
+}
+
+.k-title {
+  font-size: 14.5px;
+  font-weight: 600;
+}
+
+.k-meta {
+  font-size: 12px;
+  color: var(--ink-weak);
+}
+
+.k-head .btn {
+  margin-left: auto;
+}
+
+.k-preview {
+  margin: 10px 0 0;
+  padding: 12px 14px;
+  background: var(--surface-dim);
+  border: 1px solid var(--line);
+  font-family: inherit;
+  font-size: 13px;
+  line-height: 1.8;
+  white-space: pre-wrap;
+  word-break: break-word;
+  max-height: 320px;
+  overflow-y: auto;
+}
+
+/* ---- ログイン --------------------------------------------------------------- */
+
+#view-login {
+  min-height: 100dvh;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  padding: 16vh 24px 40px;
+}
+
+.login-panel {
+  width: min(400px, 100%);
+  padding: 30px 30px 26px;
+  background: var(--surface);
+  border: 1px solid var(--line-strong);
+}
+
+.login-title {
+  margin: 0 0 6px;
+  font-size: 20px;
+  letter-spacing: 0.3em;
+}
+
+.login-note {
+  margin: 0 0 22px;
+  font-size: 13px;
+  color: var(--ink-weak);
+}
+
+.field-label {
+  display: block;
+  margin-bottom: 6px;
+  font-size: 11.5px;
+  letter-spacing: 0.16em;
+  color: var(--ink-weak);
+}
+
+#login-code {
+  width: 100%;
+  margin-bottom: 14px;
+  padding: 9px 12px;
+}
+
+/* ---- 画面幅の狭い環境 --------------------------------------------------------- */
+
+@media (max-width: 700px) {
+  .app-main {
+    padding: 18px 12px 56px;
+  }
+
+  .header-inner {
+    padding: 0 12px;
+  }
+
+  .nav-tab {
+    margin-left: 16px;
+  }
+
+  #view-chat {
+    height: calc(100dvh - 116px);
+  }
+
+  .composer {
+    flex-direction: column;
+  }
+
+  .composer-buttons {
+    flex-direction: row;
+    width: 100%;
+  }
+
+  .task-actions {
+    margin-left: 0;
+    width: 100%;
+  }
+}

@@ -1,26 +1,23 @@
 {
   "$schema": "node_modules/wrangler/config-schema.json",
-  "name": "claude-workspace",
+  "name": "claude-chat",
   "main": "src/worker/index.ts",
-  "compatibility_date": "2026-06-01",
+  "compatibility_date": "2025-11-01",
   "compatibility_flags": ["nodejs_compat"],
+  // フロントエンドのビルド成果物(公開されてよい静的アセットのみを置く)
   "assets": {
-    "directory": "./dist/client",
-    "binding": "ASSETS",
-    "not_found_handling": "single-page-application",
-    "run_worker_first": ["/api/*"],
+    "directory": "./dist/web"
+  },
+  // 毎分起動し、実行時刻を過ぎた予約タスクを処理する
+  "triggers": {
+    "crons": ["* * * * *"]
   },
   "d1_databases": [
     {
       "binding": "DB",
-      "database_name": "claude-workspace-db",
-      "database_id": "REPLACE_WITH_YOUR_D1_DATABASE_ID",
-    },
-  ],
-  "triggers": {
-    "crons": ["* * * * *"],
-  },
-  "observability": {
-    "enabled": true,
-  },
+      "database_name": "claude-chat-db",
+      // `npx wrangler d1 create claude-chat-db` の出力に表示される database_id に置き換えてください
+      "database_id": "00000000-0000-0000-0000-000000000000"
+    }
+  ]
 }
